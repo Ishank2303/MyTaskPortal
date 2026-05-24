@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block topbar_heading %}
+    Create New Task ✨
+{% endblock %}
+
+{% block topbar_subheading %}
+    Add a new task to your productivity workspace.
+{% endblock %}
+
+{% block content %}
+
+<!-- Dashboard Cards -->
+<div class="cards">
+  <div class="card">
+    <h2>{{ total_tasks }}</h2>
+    <p>Total Tasks</p>
+  </div>
+
+  <div class="card">
+    <h2>{{ completed_tasks }}</h2>
+    <p>Completed</p>
+  </div>
+
+  <div class="card">
+    <h2>{{ pending_tasks }}</h2>
+    <p>Pending</p>
+  </div>
+</div>
+
+<!-- Todo Form -->
+<div class="outer">
+  <div class="todo-container">
+    <div class="todo-header">
+      <h2>{% if todo %} Edit Task {% else %} Create New Task {% endif %}</h2>
+      <p>Add your task details below</p>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="input-group">
+        <label>Task Title</label>
+
+        <input
+          type="text"
+          name="title"
+          placeholder="Enter task title"
+          value="{{ todo.title|default:'' }}"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label>Description</label>
+
+        <textarea
+          name="description"
+          placeholder="Write task details..."
+          required
+        >
+{{ todo.description|default:'' }}</textarea
+        >
+      </div>
+
+      <button type="submit">
+        {% if todo %} Update Task {% else %} + Add Task {% endif %}
+      </button>
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTaskPortal - Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+        <div class="left-section">
+
+            <div class="logo">
+                ✓ MyTaskPortal
+            </div>
+
+            <h1>
+                Welcome Back <br>
+                Stay Productive
+            </h1>
+
+            <p>
+                Continue managing your daily tasks efficiently and
+                keep your productivity on track with MyTaskPortal.
+            </p>
+
+            <div class="features">
+
+                <div class="feature-card">
+                    <span>⚡</span>
+                    <h3>Quick Access</h3>
+                    <p>Login instantly and continue your work.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>📝</span>
+                    <h3>Manage Tasks</h3>
+                    <p>Track your important daily activities.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>☁️</span>
+                    <h3>Cloud Ready</h3>
+                    <p>Access your tasks from anywhere.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right-section">
+
+            <div class="login-box">
+
+                <h2>Login</h2>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="user-box">
+                        <input type="text" name="username" required>
+                        <label>Username</label>
+                    </div>
+
+                    <div class="user-box">
+                        <input type="password" name="password" required>
+                        <label>Password</label>
+                    </div>
+
+                    <button type="submit">
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="already">
+                    Don't have an account?
+                    <a href="{% url 'signup' %}">
+                        Signup here
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

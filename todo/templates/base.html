@@ -1,0 +1,72 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow</title>
+
+    <link rel="stylesheet" href="{% static 'css/todo.css' %}" />
+  </head>
+  <body>
+    
+
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">MyTaskPortal</div>
+
+      <ul class="sidebar-menu">
+        <li class="{% if request.path == '/addtodo/' %}active{% endif %}">
+          <a href="{% url 'addtodo' %}" class="menu-btn">
+            <span>🏠</span>
+            Dashboard
+          </a>
+        </li>
+
+        <li class="{% if request.path == '/todolist/' %}active{% endif %}">
+          <a href="{% url 'todolist' %}" class="menu-btn">
+            <span>📝</span>
+            My Tasks
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="topbar">
+      <div>
+        <h1>
+          {% block topbar_heading %} Hello, {{ request.user.username }} 👋 {% endblock %}
+        </h1>
+
+        <p>
+          {% block topbar_subheading %} Let's make today productive. {% endblock %}
+        </p>
+      </div>
+
+      <div class="profile-dropdown">
+
+    <div class="profile-circle">
+        {{ request.user.username|first|upper }}
+    </div>
+
+    <div class="dropdown-menu">
+
+        <div class="dropdown-user">
+            {{ request.user.username }}
+        </div>
+
+        <a href="{% url 'logout' %}" class="dropdown-item logout-btn">
+    Logout
+</a>
+
+    </div>
+
+</div>
+    </div>
+        {% block content %} {% endblock %}</div>
+  </body>
+</html>
